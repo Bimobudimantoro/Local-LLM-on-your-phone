@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+<title id="t">Hasil tuning Qwen di iQOO 11</title><desc id="d">Terminal menunjukkan decode 9,45 token per detik pada pool 60 konteks 32768 threads 4 bias 0,02.</desc>
+<rect width="1280" height="720" rx="28" fill="#050807"/>
+<rect width="1280" height="64" rx="28" fill="#111827"/>
+<circle cx="42" cy="32" r="11" fill="#ef4444"/><circle cx="78" cy="32" r="11" fill="#f59e0b"/><circle cx="114" cy="32" r="11" fill="#22c55e"/>
+<text x="150" y="41" fill="#e5e7eb" font-family="monospace" font-size="24">Termux · iQOO 11 · Qwen3.6-35B-A3B</text>
+<g font-family="monospace" font-size="27" fill="#d1fae5">
+<text x="54" y="128" fill="#86efac">$ POOL=60 CTX=32768 THREADS=4 BIAS=0.02 start-qwen.sh</text>
+<text x="54" y="190">menunggu Qwen... 43</text>
+<text x="54" y="252">real    0m13.813s</text>
+<text x="54" y="314">eval time = 10471.29 ms / 100 tokens</text>
+<text x="54" y="376" fill="#facc15" font-size="34" font-weight="bold">9.45 tokens per second</text>
+<text x="54" y="438">total time = 13737.51 ms / 129 tokens</text>
+<text x="54" y="500">Mem: 15262 total · 8143 used · 7118 available</text>
+<text x="54" y="562">Swap: 16383 total · 7421 used · 8962 free</text>
+<text x="54" y="642" fill="#38bdf8">~/agent-work $</text>
+</g></svg>

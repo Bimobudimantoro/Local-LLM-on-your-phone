@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img">
+<rect width="1280" height="620" rx="28" fill="#0b1020"/>
+<text x="56" y="70" fill="#fff" font-family="Arial" font-size="38" font-weight="700">📈 Tuning decode, tes 100 token</text>
+<text x="56" y="150" fill="#e5e7eb" font-family="Arial" font-size="24">Baseline ctx4K</text>
+<rect x="360" y="120" width="459" height="42" rx="12" fill="#64748b"/>
+<text x="839" y="150" fill="#fff" font-family="Arial" font-size="24" font-weight="700">6,05 tok/s</text>
+<text x="56" y="226" fill="#e5e7eb" font-family="Arial" font-size="24">Ctx 8K</text>
+<rect x="360" y="196" width="506" height="42" rx="12" fill="#38bdf8"/>
+<text x="886" y="226" fill="#fff" font-family="Arial" font-size="24" font-weight="700">6,67 tok/s</text>
+<text x="56" y="302" fill="#e5e7eb" font-family="Arial" font-size="24">Ctx 16K</text>
+<rect x="360" y="272" width="577" height="42" rx="12" fill="#818cf8"/>
+<text x="957" y="302" fill="#fff" font-family="Arial" font-size="24" font-weight="700">7,6 tok/s</text>
+<text x="56" y="378" fill="#e5e7eb" font-family="Arial" font-size="24">Ctx 32K bias .005</text>
+<rect x="360" y="348" width="575" height="42" rx="12" fill="#a78bfa"/>
+<text x="955" y="378" fill="#fff" font-family="Arial" font-size="24" font-weight="700">7,57 tok/s</text>
+<text x="56" y="454" fill="#e5e7eb" font-family="Arial" font-size="24">Bias .01</text>
+<rect x="360" y="424" width="646" height="42" rx="12" fill="#34d399"/>
+<text x="1026" y="454" fill="#fff" font-family="Arial" font-size="24" font-weight="700">8,51 tok/s</text>
+<text x="56" y="530" fill="#e5e7eb" font-family="Arial" font-size="24">Bias .02</text>
+<rect x="360" y="500" width="718" height="42" rx="12" fill="#22c55e"/>
+<text x="1098" y="530" fill="#fff" font-family="Arial" font-size="24" font-weight="700">9,45 tok/s</text>
+</svg>

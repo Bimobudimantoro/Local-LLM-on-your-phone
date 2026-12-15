@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+pkill -f 'llama-server' && echo "Model dimatikan." || echo "Tidak ada model yang jalan."
+termux-wake-unlock 2>/dev/null || true

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "lokal-gemma": {
+      "api": "openai-completions",
+      "apiKey": "lokal",
+      "baseUrl": "http://127.0.0.1:8081/v1",
+      "models": [
+        {
+          "compat": {
+            "maxTokensField": "max_tokens",
+            "supportsDeveloperRole": false,
+            "supportsStore": false
+          },
+          "contextWindow": 8192,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "gemma-4-e4b",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 4096,
+          "name": "Gemma 4 E4B lokal",
+          "reasoning": false
+        }
+      ],
+      "name": "Gemma 4 E4B lokal (audio dan gambar)"
+    },
+    "lokal-qwen": {
+      "api": "openai-completions",
+      "apiKey": "lokal",
+      "baseUrl": "http://127.0.0.1:8090/v1",
+      "models": [
+        {
+          "compat": {
+            "maxTokensField": "max_tokens",
+            "supportsDeveloperRole": false,
+            "supportsStore": false
+          },
+          "contextWindow": 32768,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "qwen3.6-35b-a3b",
+          "input": [
+            "text"
+          ],
+          "maxTokens": 4096,
+          "name": "Qwen3.6 35B A3B lokal",
+          "reasoning": false
+        }
+      ],
+      "name": "Qwen3.6 35B A3B lokal (smolmaxxing)"
+    }
+  }
+}
