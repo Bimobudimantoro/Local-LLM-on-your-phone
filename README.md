@@ -132,50 +132,105 @@ flowchart LR
 
 Static aarch64 binaries are not stored in Git. They belong in the release zip so the repository stays light.
 
-<details>
-<summary><strong>📥 Installation</strong></summary>
+## 📥 Installation, step by step from zero
 
 <a id="installation"></a>
 
-Keep at least 30 GB free. Real use is about 26 GB after the repack cache is created. Download models over WiFi.
+New here? Follow these steps in order. You do not need a computer, everything happens on the phone.
 
-From the extracted package folder in Termux:
+### Step 0: Check your phone first
+
+- Android phone, arm64. Tested on iQOO 11 (Snapdragon 8 Gen 2, 16 GB RAM). Other phones are untested and may be slower or fail to load.
+- At least **30 GB free storage**. Real use is about 26 GB after the repack cache is created.
+- **WiFi** for the model download, about 18 GB in total. Do not use mobile data.
+- Battery above 50 percent or plugged in. The first load and cache build take a while.
+
+### Step 1: Install Termux
+
+Install **Termux** from F-Droid (the Play Store build is outdated). Open it once and let it finish its first setup.
+
+### Step 2: Download the release zip
+
+1. Open this repository in your phone browser.
+2. Tap **Releases** on the right side, or scroll down on mobile.
+3. Open the latest release and download **`agent-lokal-iqoo11.zip`** from Assets.
+4. Do not use the green Code button. Cloning the repo alone has no binaries and will not install.
+
+### Step 3: Extract the zip in Termux
+
+Allow Termux to access storage, then extract:
+
+```bash
+termux-setup-storage
+pkg install -y unzip
+cd ~/storage/downloads
+unzip agent-lokal-iqoo11.zip
+cd paket
+```
+
+If the zip landed in a different folder, move it to Downloads first, or adjust the `cd` path.
+
+### Step 4: Run the installer
 
 ```bash
 bash install.sh
 ```
 
-The installer:
+One command does everything. The installer:
 
-1. Installs required Termux packages.
+1. Installs the Termux packages it needs.
 2. Reuses Pi if it already exists, otherwise installs it.
 3. Copies the package to `~/agent-lokal`.
-4. Adds `lokal-qwen` and `lokal-gemma` to `~/.pi/agent/models.json` without deleting other providers.
-5. Creates `~/agent-work`.
-6. Downloads Qwen and Gemma with resume support.
-7. Verifies the Qwen SHA-256.
+4. Adds `lokal-qwen` and `lokal-gemma` to `~/.pi/agent/models.json` without deleting your other providers.
+5. Creates the work folder `~/agent-work`.
+6. Downloads Qwen (about 12.3 GB) and Gemma (about 6 GB) with resume support. If the download breaks, run `bash install.sh` again and it continues where it stopped.
+7. Verifies the Qwen SHA-256 and stops if the file is corrupted.
 
-After installation:
+Wait until it prints that installation is finished. Do not close Termux during the download.
 
-1. Set Termux battery usage to **Unrestricted** in Android settings.
-2. Start Qwen:
+### Step 5: Let Termux run in the background
 
-   ```bash
-   ~/agent-lokal/bin/start-qwen.sh
-   ```
+In Android Settings, open Apps, Termux, Battery, and set it to **Unrestricted**. Without this, Android may kill the model while it loads.
 
-3. Wait for health to become ready:
+### Step 6: Start the agent
 
-   ```bash
-   curl -s http://127.0.0.1:8090/health
-   ~/agent-lokal/bin/status.sh
-   ```
+```bash
+~/agent-lokal/bin/mulai-agent.sh
+```
 
-4. Open Pi in slim mode as shown below.
+This starts Qwen if needed, waits until the health check is ready (first load can take 2 to 3 minutes, longer while the cache builds), then opens Pi in slim mode.
+
+Check anytime with:
+
+```bash
+~/agent-lokal/bin/status.sh
+curl -s http://127.0.0.1:8090/health
+```
+
+Healthy means the health output shows `"status":"ok"`.
+
+### Step 7: Give it a first task
+
+Inside Pi, type a small task and watch it use tools:
+
+```text
+Create halo.txt containing the word halo, read it back, and report the file size as evidence.
+```
+
+If it creates the file, verifies it, and reports the size, your local agent works.
+
+### Step 8: Stop and restart
+
+```bash
+~/agent-lokal/bin/berhenti-agent.sh
+~/agent-lokal/bin/restart-agent.sh
+```
+
+Stop frees the RAM. Restart stops, then starts Qwen and Pi again. If Termux was killed or the phone rebooted, just run `mulai-agent.sh` again.
 
 The Telegram daemon is optional. If you use it, create a new bot with @BotFather, copy `.env.example` to `.env`, and fill in the token and `OWNER_ID` yourself. Never share or screenshot `.env`.
 
-</details>
+Stuck? See Troubleshooting below before reinstalling. Most failures are storage, battery restrictions, or downloading over mobile data.
 
 ## 🚀 How to use
 

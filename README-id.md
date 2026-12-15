@@ -126,50 +126,105 @@ flowchart LR
 - `TUNING-LOG.md`, ringkasan angka tuning.
 - `assets/banner.svg` dan `assets/banner.svg`, banner README.
 
-<details>
-<summary><strong>Instalasi</strong></summary>
+## 📥 Instalasi, langkah demi langkah dari nol
 
 <a id="instalasi"></a>
 
-Siapkan storage kosong minimal 30 GB supaya aman. Total pemakaian nyata sekitar 26 GB sesudah cache repack terbentuk. Unduh model memakai WiFi.
+Baru pertama kali? Ikuti langkah ini berurutan. Tidak butuh komputer, semua dikerjakan di HP.
 
-Di Termux, dari folder paket hasil ekstrak:
+### Langkah 0: Cek HP dulu
+
+- HP Android arm64. Teruji di iQOO 11 (Snapdragon 8 Gen 2, RAM 16 GB). HP lain belum teruji, bisa lebih lambat atau gagal memuat model.
+- Storage kosong minimal **30 GB**. Pemakaian nyata sekitar 26 GB sesudah cache repack terbentuk.
+- **WiFi** untuk unduh model, total sekitar 18 GB. Jangan pakai kuota data.
+- Baterai di atas 50 persen atau sambil dicas. Muat pertama dan pembuatan cache butuh waktu.
+
+### Langkah 1: Pasang Termux
+
+Pasang **Termux** dari F-Droid (versi Play Store sudah kedaluwarsa). Buka sekali dan biarkan setup pertamanya selesai.
+
+### Langkah 2: Unduh zip dari Release
+
+1. Buka repo ini di browser HP.
+2. Ketuk **Releases** di sisi kanan, atau scroll ke bawah di tampilan HP.
+3. Buka release terbaru, unduh **`agent-lokal-iqoo11.zip`** dari bagian Assets.
+4. Jangan pakai tombol hijau Code. Clone repo saja tidak ada binary-nya dan tidak akan bisa install.
+
+### Langkah 3: Ekstrak zip di Termux
+
+Izinkan Termux mengakses storage, lalu ekstrak:
+
+```bash
+termux-setup-storage
+pkg install -y unzip
+cd ~/storage/downloads
+unzip agent-lokal-iqoo11.zip
+cd paket
+```
+
+Kalau zip-nya mendarat di folder lain, pindahkan dulu ke Downloads, atau sesuaikan path `cd`-nya.
+
+### Langkah 4: Jalankan installer
 
 ```bash
 bash install.sh
 ```
 
-Installer akan:
+Satu perintah mengerjakan semuanya. Installer akan:
 
 1. Memasang paket Termux yang dibutuhkan.
 2. Memakai Pi yang sudah ada, atau memasangnya bila belum ada.
 3. Menyalin paket ke `~/agent-lokal`.
-4. Menambah provider `lokal-qwen` dan `lokal-gemma` ke `~/.pi/agent/models.json` tanpa menghapus provider lain.
+4. Menambah provider `lokal-qwen` dan `lokal-gemma` ke `~/.pi/agent/models.json` tanpa menghapus provider lain milikmu.
 5. Membuat folder kerja `~/agent-work`.
-6. Mengunduh Qwen dan Gemma dengan resume.
-7. Memverifikasi SHA-256 model Qwen.
+6. Mengunduh Qwen (sekitar 12,3 GB) dan Gemma (sekitar 6 GB) dengan resume. Kalau unduhan putus, jalankan lagi `bash install.sh`, unduhan lanjut dari posisi terakhir.
+7. Memverifikasi SHA-256 Qwen dan berhenti bila file rusak.
 
-Sesudah installer selesai:
+Tunggu sampai muncul tulisan instalasi selesai. Jangan tutup Termux selama unduhan.
 
-1. Di pengaturan Android, set baterai Termux ke **Unrestricted**.
-2. Nyalakan Qwen:
+### Langkah 5: Izinkan Termux jalan di latar
 
-   ```bash
-   ~/agent-lokal/bin/start-qwen.sh
-   ```
+Di Pengaturan Android, buka Aplikasi, Termux, Baterai, set ke **Unrestricted** (Tidak dibatasi). Tanpa ini Android bisa membunuh model saat sedang dimuat.
 
-3. Tunggu sampai health siap, lalu cek:
+### Langkah 6: Nyalakan agent
 
-   ```bash
-   curl -s http://127.0.0.1:8090/health
-   ~/agent-lokal/bin/status.sh
-   ```
+```bash
+~/agent-lokal/bin/mulai-agent.sh
+```
 
-4. Masuk Pi mode ramping seperti pada bagian cara pakai.
+Perintah ini menyalakan Qwen bila perlu, menunggu health siap (muat pertama bisa 2 sampai 3 menit, lebih lama saat cache dibangun), lalu membuka Pi mode ramping.
+
+Cek kapan saja dengan:
+
+```bash
+~/agent-lokal/bin/status.sh
+curl -s http://127.0.0.1:8090/health
+```
+
+Sehat artinya output health menunjukkan `"status":"ok"`.
+
+### Langkah 7: Beri tugas pertama
+
+Di dalam Pi, ketik tugas kecil dan lihat dia memakai tools:
+
+```text
+Buat halo.txt berisi kata halo, baca lagi isinya, dan laporkan ukuran file sebagai bukti.
+```
+
+Kalau file tercipta, terverifikasi, dan ukurannya dilaporkan, agent lokalmu bekerja.
+
+### Langkah 8: Berhenti dan restart
+
+```bash
+~/agent-lokal/bin/berhenti-agent.sh
+~/agent-lokal/bin/restart-agent.sh
+```
+
+Berhenti membebaskan RAM. Restart mematikan, lalu menyalakan Qwen dan Pi lagi. Kalau Termux terbunuh atau HP restart, jalankan lagi `mulai-agent.sh`.
 
 Daemon Telegram bersifat opsional. Bila dipakai, buat bot baru di @BotFather, salin `.env.example` menjadi `.env`, lalu isi token dan `OWNER_ID` sendiri. Jangan membagikan atau screenshot file `.env`.
 
-</details>
+Macet? Lihat Troubleshooting di bawah sebelum install ulang. Kebanyakan gagal karena storage, batasan baterai, atau unduh pakai kuota data.
 
 ## 🚀 Cara pakai
 
