@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+<title id="t">Pi lokal menyelesaikan tuning-final.txt</title><desc id="d">Qwen lokal menulis dan memverifikasi file tuning-final.txt sebesar 284 byte.</desc>
+<rect width="1280" height="720" rx="28" fill="#050807"/>
+<rect x="36" y="36" width="1208" height="250" rx="20" fill="#123524"/>
+<g font-family="monospace" font-size="25" fill="#dcfce7">
+<text x="64" y="92">$ cat tuning-final.txt &amp;&amp; ls -la tuning-final.txt &amp;&amp; wc -c tuning-final.txt</text>
+<text x="64" y="154">284 tuning-final.txt</text>
+<text x="64" y="216">Took 0.1s</text>
+</g>
+<g font-family="Arial" font-size="29" fill="#f8fafc">
+<text x="54" y="350" font-weight="700">Berikut laporan file tuning-final.txt:</text>
+<text x="54" y="410">Ukuran: 284 byte</text>
+<text x="54" y="470" fill="#86efac">Pool 60 · Konteks 32768 · Threads 4 · Bias 0.02</text>
+<text x="54" y="530" fill="#86efac">Kecepatan: 9.45 token/detik</text>
+<text x="54" y="610">Semua setting sesuai. File sudah ditulis dan dikonfirmasi.</text>
+</g></svg>

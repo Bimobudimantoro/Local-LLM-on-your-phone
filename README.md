@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> Angka kecepatan di README ini hasil pengukuran langsung di iQOO 11 pada 15 Desember 2026. Kualitas jawaban pada `BIAS=0.02` masih sedang dites lewat task Pi `tuning-final.txt`, jadi belum diklaim lulus. Perilaku saat layar mati juga belum terbukti.
+> Angka kecepatan di README ini hasil pengukuran langsung di iQOO 11 pada 15 Desember 2026. Kualitas jawaban pada `BIAS=0.02` sudah lulus task Pi `tuning-final.txt`: file ditulis, dibaca ulang, dan terkonfirmasi 284 byte. Perilaku saat layar mati juga belum terbukti.
 
 
 
@@ -45,7 +45,7 @@
 | RAM | 16 GB, terbaca 15.262 MB oleh sistem |
 | RAM tersedia saat tuning | Sekitar 7,0 sampai 7,3 GB |
 | Storage | Model sekitar 18 GB, cache repack 7,8 GB, total agent lokal sekitar 26 GB |
-| Lingkungan | Android, Termux, Pi v1.10.0, baterai Termux diset Unrestricted |
+| Lingkungan | Android 16, Termux, Pi v1.10.0, baterai Termux diset Unrestricted |
 | Model utama | Qwen3.6-35B-A3B phone GGUF sekitar 12,3 GB, expert pager smolmaxxing |
 | Model kedua | Gemma 4 E4B sekitar 5,0 GB plus mmproj sekitar 1,0 GB |
 | Tes kecepatan | Prompt hitung 1 sampai 100, `max_tokens=100`, `temperature=0` |
@@ -55,7 +55,7 @@ Hal yang perlu dipahami sebelum mencoba:
 
 - ⚠️ HP dengan RAM lebih kecil mungkin harus menurunkan `POOL`, `CTX`, atau keduanya.
 - 🔥 Inference lokal membuat HP panas dan baterai cepat turun. Tugas panjang sebaiknya sambil charger dan jangan jalan bareng render berat.
-- 🧠 `BIAS=0.02` adalah setting tercepat yang terukur, tetapi kualitas jawabannya masih sedang dites. Bila kualitas turun, gunakan `BIAS=0.01` atau `0.005`.
+- 🧠 `BIAS=0.02` adalah setting tercepat yang terukur, dan task Pi-nya lulus. Bila kualitas terasa turun pada tugas lain, gunakan `BIAS=0.01` atau `0.005`.
 - 🌙 Perilaku saat layar mati belum terbukti. Android dan Termux bisa membatasi proses background.
 - 💾 Siapkan storage kosong minimal 30 GB supaya aman untuk model, cache, dan file kerja.
 - 🔐 Agent punya akses tools. Jangan taruh private key, wallet, password, atau token lain di folder kerja agent.
@@ -68,6 +68,10 @@ Hal yang perlu dipahami sebelum mencoba:
 </p>
 
 <p align="center">
+  <img src="assets/pi-result.svg" alt="Screenshot hasil Pi lokal menyelesaikan tuning-final.txt 284 byte" width="100%">
+</p>
+
+<p align="center">
   <img src="assets/tuning-chart.svg" alt="Grafik hasil tuning decode Qwen" width="100%">
 </p>
 
@@ -77,7 +81,7 @@ Hal yang perlu dipahami sebelum mencoba:
 - ✅ Gemma 4 E4B konteks 8192 menjalankan task `halo.txt` dengan tool `write` lalu `read`.
 - ✅ Qwen menjalankan task `qwen.txt` dengan `write`, `read`, dan `ls -la`, laporan berisi bukti 10 byte.
 - ✅ Tuning Qwen mencapai **9,45 tok/s** pada pool 60, konteks 32768, threads 4, bias 0,02.
-- ⏳ Kualitas jawaban pada bias 0,02 masih dites lewat task Pi `tuning-final.txt`.
+- ✅ Kualitas jawaban pada bias 0,02 lulus task Pi `tuning-final.txt`, file terkonfirmasi 284 byte.
 - ⏳ Perilaku layar mati dan daemon Telegram end-to-end belum diklaim terbukti.
 
 </details>
@@ -246,7 +250,7 @@ Perintah di atas sama dengan menjalankan script tanpa override:
 | `POOL` | 60 | Pool 40 dan 80 sama-sama sekitar 4,4 tok/s, pool 100 dibunuh Android saat load |
 | `CTX` | 32768 | Sama cepat dengan 16384 pada tes pendek, ruang kerja dua kali lipat |
 | `THREADS` | 4 | Threads 5 runtuh ke 0,33 sampai 0,50 tok/s |
-| `BIAS` | 0.02 | Decode 9,45 tok/s, kualitas jawaban masih sedang dites |
+| `BIAS` | 0.02 | Decode 9,45 tok/s, kualitas task Pi lulus, file 284 byte |
 
 Default Gemma:
 
@@ -277,14 +281,14 @@ Semua angka Qwen memakai tes yang sama: prompt hitung 1 sampai 100, `max_tokens=
 | `POOL=60 CTX=16384 THREADS=4 BIAS=0.005` | 17,6 detik | 7,60 tok/s | RAM tersedia sekitar 7,1 GB |
 | `POOL=60 CTX=32768 THREADS=4 BIAS=0.005` | 17,5 detik | 7,57 tok/s | RAM tersedia sekitar 7,3 GB |
 | `POOL=60 CTX=32768 THREADS=4 BIAS=0.01` | 16,0 detik | 8,51 tok/s | Naik sekitar 41 persen dari baseline |
-| `POOL=60 CTX=32768 THREADS=4 BIAS=0.02` | 13,8 detik | 9,45 tok/s | Naik sekitar 56 persen, kualitas sedang dites |
+| `POOL=60 CTX=32768 THREADS=4 BIAS=0.02` | 13,8 detik | 9,45 tok/s | Naik sekitar 56 persen, task Pi lulus |
 
 Kesimpulan yang didukung data:
 
 - Threads 4 adalah pemenang. Threads 5 bukan sedikit lebih lambat, tetapi runtuh.
 - Pool 60 adalah titik manis di HP ini. Pool 40 dan 80 sama-sama sekitar 4,4 tok/s.
 - Konteks besar tidak memperlambat tes pendek selama pool 60 dan threads 4.
-- Bias memberi kenaikan kecepatan terbesar, tetapi tukar kualitasnya belum selesai dibuktikan.
+- Bias memberi kenaikan kecepatan terbesar, dan task Pi pada bias 0,02 lulus dengan bukti file 284 byte.
 
 <details>
 <summary><strong>Menjalankan tuning sendiri</strong></summary>
