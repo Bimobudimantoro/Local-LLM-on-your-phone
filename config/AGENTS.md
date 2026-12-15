@@ -43,3 +43,10 @@ Model lokal ini konteksnya terbatas dan prefill-nya lambat. Karena itu:
 - Baca file seperlunya saja, pakai grep dan find dulu sebelum read file besar.
 - Jangan menumpahkan output perintah yang panjang. Ringkas dengan head, tail, atau grep.
 - Satu tugas, satu tujuan jelas. Kalau tugas terlalu besar, pecah dan kerjakan bagian pertama sampai terbukti, lalu laporkan.
+
+## Batas keras konteks lokal
+- Jangan pernah read file utuh bila file lebih dari 80 baris. Pakai grep, head, atau tail maksimal 80 baris.
+- Satu putaran maksimal membaca 2 file. Ringkas temuan sebelum lanjut.
+- Output perintah dibatasi head/tail/grep, jangan tumpahkan log panjang.
+- Bila konteks melewati 60 persen, berhenti membaca, laporkan progres dan bukti, minta sesi baru.
+- Jawaban akhir maksimal 1200 kata. Utamakan bukti, bukan penjelasan panjang.

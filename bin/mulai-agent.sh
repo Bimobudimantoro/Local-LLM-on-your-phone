@@ -26,6 +26,7 @@ else
   fi
 fi
 
+python3 -c "import json,pathlib; p=pathlib.Path.home()/'.pi/agent/models.json'; d=json.loads(p.read_text()); m=d['providers']['lokal-qwen']['models'][0]; m['contextWindow']=32768; m['maxTokens']=2048; p.write_text(json.dumps(d,indent=2))"
 cd "$WORK" || exit 1
 exec pi --no-skills --no-extensions --no-prompt-templates \
   --provider lokal-qwen --model qwen3.6-35b-a3b
