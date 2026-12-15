@@ -31,6 +31,36 @@
 > Angka kecepatan di README ini hasil pengukuran langsung di iQOO 11 pada 15 Desember 2026. Kualitas jawaban pada `BIAS=0.02` masih sedang dites lewat task Pi `tuning-final.txt`, jadi belum diklaim lulus. Perilaku saat layar mati juga belum terbukti.
 
 
+
+## 🧪 Disclaimer pengetesan
+
+> [!CAUTION]
+> Semua angka di repo ini hasil pengetesan langsung pada **satu unit iQOO 11** pada 15 Desember 2026. Hasil di HP lain bisa berbeda, lebih cepat, lebih lambat, gagal load, atau dibunuh Android. Jangan jadikan angka ini janji performa untuk semua perangkat.
+
+| Perangkat tes | Spesifikasi dan kondisi |
+| --- | --- |
+| HP | iQOO 11 |
+| Chipset | Snapdragon 8 Gen 2 |
+| CPU | 1 core prime Cortex-X3, 4 core performance, 3 core efisiensi |
+| RAM | 16 GB, terbaca 15.262 MB oleh sistem |
+| RAM tersedia saat tuning | Sekitar 7,0 sampai 7,3 GB |
+| Storage | Model sekitar 18 GB, cache repack 7,8 GB, total agent lokal sekitar 26 GB |
+| Lingkungan | Android, Termux, Pi v1.10.0, baterai Termux diset Unrestricted |
+| Model utama | Qwen3.6-35B-A3B phone GGUF sekitar 12,3 GB, expert pager smolmaxxing |
+| Model kedua | Gemma 4 E4B sekitar 5,0 GB plus mmproj sekitar 1,0 GB |
+| Tes kecepatan | Prompt hitung 1 sampai 100, `max_tokens=100`, `temperature=0` |
+| Setting tercepat terukur | `POOL=60 CTX=32768 THREADS=4 BIAS=0.02`, decode 9,45 tok/s |
+
+Hal yang perlu dipahami sebelum mencoba:
+
+- ⚠️ HP dengan RAM lebih kecil mungkin harus menurunkan `POOL`, `CTX`, atau keduanya.
+- 🔥 Inference lokal membuat HP panas dan baterai cepat turun. Tugas panjang sebaiknya sambil charger dan jangan jalan bareng render berat.
+- 🧠 `BIAS=0.02` adalah setting tercepat yang terukur, tetapi kualitas jawabannya masih sedang dites. Bila kualitas turun, gunakan `BIAS=0.01` atau `0.005`.
+- 🌙 Perilaku saat layar mati belum terbukti. Android dan Termux bisa membatasi proses background.
+- 💾 Siapkan storage kosong minimal 30 GB supaya aman untuk model, cache, dan file kerja.
+- 🔐 Agent punya akses tools. Jangan taruh private key, wallet, password, atau token lain di folder kerja agent.
+- 📱 Screenshot dan grafik hasil di README ini berasal dari pengetesan perangkat di atas, bukan benchmark resmi pabrikan.
+
 ## 🖼️ Bukti hasil di HP
 
 <p align="center">
