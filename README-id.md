@@ -225,6 +225,16 @@ Restart bersih lalu masuk Pi:
 
 Kalau Termux sempat ditutup, buka Termux lagi lalu jalankan `mulai-agent.sh`. Model akan load ulang, biasanya sekitar 2 sampai 3 menit di iQOO 11 tes.
 
+Kalau Pi masih terbaca `/16k` atau respons terpotong, jalankan script perbaikan sekali, lalu buka sesi baru:
+
+```bash
+~/agent-lokal/bin/perbaiki-agent.sh
+~/agent-lokal/bin/mulai-agent.sh
+```
+
+`mulai-agent.sh` juga memaksa `contextWindow=32768` dan `maxTokens=2048` setiap kali jalan. Aturan agent melarang baca file utuh di atas 80 baris, maksimal 2 file per putaran, dan berhenti membaca pada konteks 60 persen.
+
+
 ### Status dan stop
 
 ```bash

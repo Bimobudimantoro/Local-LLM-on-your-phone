@@ -229,6 +229,16 @@ Restart cleanly, then enter Pi:
 
 If Termux was closed, open Termux again and run `mulai-agent.sh`. The model loads again, usually about 2 to 3 minutes on the test iQOO 11.
 
+If Pi still shows `/16k` or responses get truncated, run the repair script once, then start a fresh session:
+
+```bash
+~/agent-lokal/bin/perbaiki-agent.sh
+~/agent-lokal/bin/mulai-agent.sh
+```
+
+`mulai-agent.sh` also forces Qwen `contextWindow=32768` and `maxTokens=2048` on every start. The agent rules forbid reading whole files over 80 lines, limit each round to 2 files, and stop reading at 60 percent context.
+
+
 ### Status and stop
 
 ```bash
