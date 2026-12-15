@@ -1,198 +1,202 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Agent Lokal iQOO 11" width="100%">
+  <img src="assets/banner.svg" alt="Local LLM on Your Phone" width="100%">
 </p>
 
 <h1 align="center">📱🤖 Local LLM on Your Phone</h1>
 
-<p align="center"><strong>Agent lokal iQOO 11</strong> · Qwen3.6-35B-A3B · Gemma 4 E4B · Pi · Termux</p>
-
 <p align="center">
-  Agent pekerja full lokal di Termux. Diperintah, berangkat kerja memakai tools, lalu laporan dengan bukti. Bukan jawaban tutorial berulang.
+  <strong>A full local agent on an iQOO 11</strong> · Qwen3.6-35B-A3B · Gemma 4 E4B · Pi · Termux
 </p>
 
 <p align="center">
-  <a href="#setting-final"><img alt="Qwen decode 9,45 tok/s" src="https://img.shields.io/badge/Qwen_decode-9%2C45_tok%2Fs-16a34a"></a>
-  <a href="#hasil-tuning"><img alt="Konteks Qwen 32768" src="https://img.shields.io/badge/konteks_Qwen-32768-0284c7"></a>
-  <a href="#cara-pakai"><img alt="Pi agent" src="https://img.shields.io/badge/agent-Pi-4f46e5"></a>
-  <a href="#batas-jujur"><img alt="Full lokal" src="https://img.shields.io/badge/API_cloud-tidak_dipakai-111827"></a>
+  Give it a task. It starts working with tools, tests the result, and reports back with evidence. No cloud API. No tutorial-style replies.
 </p>
 
 <p align="center">
-  <a href="#isi-paket">Isi paket</a> ·
-  <a href="#instalasi">Instalasi</a> ·
-  <a href="#cara-pakai">Cara pakai</a> ·
-  <a href="#setting-final">Setting final</a> ·
-  <a href="#hasil-tuning">Hasil tuning</a> ·
-  <a href="#troubleshooting">Troubleshooting</a> ·
-  <a href="#batas-jujur">Batas jujur</a>
+  <a href="#final-settings"><img alt="Qwen decode 9.45 tok/s" src="https://img.shields.io/badge/Qwen_decode-9.45_tok%2Fs-16a34a"></a>
+  <a href="#tuning-results"><img alt="Qwen context 32768" src="https://img.shields.io/badge/Qwen_context-32768-0284c7"></a>
+  <a href="#how-to-use"><img alt="Pi agent" src="https://img.shields.io/badge/agent-Pi-4f46e5"></a>
+  <a href="#honest-limits"><img alt="Fully local" src="https://img.shields.io/badge/cloud_API-not_used-111827"></a>
+</p>
+
+<p align="center">
+  <a href="#test-device-disclaimer">Disclaimer</a> ·
+  <a href="#proof-from-the-phone">Proof</a> ·
+  <a href="#what-is-inside">Inside</a> ·
+  <a href="#installation">Install</a> ·
+  <a href="#how-to-use">Use</a> ·
+  <a href="#final-settings">Settings</a> ·
+  <a href="#tuning-results">Tuning</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
+
+<p align="center">
+  🇮🇩 <a href="README-id.md">Baca versi Bahasa Indonesia</a>
 </p>
 
 > [!IMPORTANT]
-> Angka kecepatan di README ini hasil pengukuran langsung di iQOO 11 pada 15 Desember 2026. Kualitas jawaban pada `BIAS=0.02` sudah lulus task Pi `tuning-final.txt`: file ditulis, dibaca ulang, dan terkonfirmasi 284 byte. Perilaku saat layar mati juga belum terbukti.
+> Every speed number here was measured directly on one iQOO 11 on 15 December 2026. The `BIAS=0.02` setting passed a real Pi task: the local model wrote `tuning-final.txt`, read it back, verified it with shell tools, and confirmed a size of 284 bytes. Screen-off behavior is still unproven.
 
-
-
-## 🧪 Disclaimer pengetesan
+## 🧪 Test device disclaimer
 
 > [!CAUTION]
-> Semua angka di repo ini hasil pengetesan langsung pada **satu unit iQOO 11** pada 15 Desember 2026. Hasil di HP lain bisa berbeda, lebih cepat, lebih lambat, gagal load, atau dibunuh Android. Jangan jadikan angka ini janji performa untuk semua perangkat.
+> This was tested on **one iQOO 11 unit**. Another phone may be faster, slower, fail to load the model, or have the process killed by Android. These numbers are a field report, not a promise for every device.
 
-| Perangkat tes | Spesifikasi dan kondisi |
+| Test device | Specification and conditions |
 | --- | --- |
-| HP | iQOO 11 |
+| Phone | iQOO 11 |
 | Chipset | Snapdragon 8 Gen 2 |
-| CPU | 1 core prime Cortex-X3, 4 core performance, 3 core efisiensi |
-| RAM | 16 GB, terbaca 15.262 MB oleh sistem |
-| RAM tersedia saat tuning | Sekitar 7,0 sampai 7,3 GB |
-| Storage | Model sekitar 18 GB, cache repack 7,8 GB, total agent lokal sekitar 26 GB |
-| Lingkungan | Android 16, Termux, Pi v1.10.0, baterai Termux diset Unrestricted |
-| Model utama | Qwen3.6-35B-A3B phone GGUF sekitar 12,3 GB, expert pager smolmaxxing |
-| Model kedua | Gemma 4 E4B sekitar 5,0 GB plus mmproj sekitar 1,0 GB |
-| Tes kecepatan | Prompt hitung 1 sampai 100, `max_tokens=100`, `temperature=0` |
-| Setting tercepat terukur | `POOL=60 CTX=32768 THREADS=4 BIAS=0.02`, decode 9,45 tok/s |
+| CPU | 1 prime Cortex-X3 core, 4 performance cores, 3 efficiency cores |
+| RAM | 16 GB, reported as 15,262 MB by the system |
+| Available RAM during tuning | About 7.0 to 7.3 GB |
+| Storage | About 18 GB of models, 7.8 GB repack cache, about 26 GB total |
+| Environment | Android 16, Termux, Pi v1.10.0, Termux battery set to Unrestricted |
+| Main model | Qwen3.6-35B-A3B phone GGUF, about 12.3 GB, smolmaxxing expert pager |
+| Second model | Gemma 4 E4B, about 5.0 GB, plus about 1.0 GB mmproj |
+| Speed test | Count from 1 to 100, `max_tokens=100`, `temperature=0` |
+| Fastest measured setting | `POOL=60 CTX=32768 THREADS=4 BIAS=0.02`, 9.45 tok/s decode |
 
-Hal yang perlu dipahami sebelum mencoba:
+Before trying it:
 
-- ⚠️ HP dengan RAM lebih kecil mungkin harus menurunkan `POOL`, `CTX`, atau keduanya.
-- 🔥 Inference lokal membuat HP panas dan baterai cepat turun. Tugas panjang sebaiknya sambil charger dan jangan jalan bareng render berat.
-- 🧠 `BIAS=0.02` adalah setting tercepat yang terukur, dan task Pi-nya lulus. Bila kualitas terasa turun pada tugas lain, gunakan `BIAS=0.01` atau `0.005`.
-- 🌙 Perilaku saat layar mati belum terbukti. Android dan Termux bisa membatasi proses background.
-- 💾 Siapkan storage kosong minimal 30 GB supaya aman untuk model, cache, dan file kerja.
-- 🔐 Agent punya akses tools. Jangan taruh private key, wallet, password, atau token lain di folder kerja agent.
-- 📱 Screenshot dan grafik hasil di README ini berasal dari pengetesan perangkat di atas, bukan benchmark resmi pabrikan.
+- ⚠️ A phone with less RAM may need a smaller `POOL`, a smaller `CTX`, or both.
+- 🔥 Local inference heats the phone and drains the battery. Use a charger for long tasks.
+- 🧠 `BIAS=0.02` was fastest and passed the Pi task test. If quality drops on another task, try `BIAS=0.01` or `0.005`.
+- 🌙 Screen-off behavior is unproven. Android may restrict Termux in the background.
+- 💾 Keep at least 30 GB free for models, cache, and working files.
+- 🔐 The agent can use file and shell tools. Never place private keys, wallets, passwords, or unrelated tokens in its work folder.
+- 📱 The result images below come from this test device. They are not an official manufacturer benchmark.
 
-## 🖼️ Bukti hasil di HP
+## 🖼️ Proof from the phone
 
 <p align="center">
-  <img src="assets/result-terminal.svg" alt="Screenshot terminal hasil tuning Qwen 9,45 token per detik" width="100%">
+  <img src="assets/result-terminal.svg" alt="Terminal result showing Qwen at 9.45 tokens per second" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/pi-result.svg" alt="Screenshot hasil Pi lokal menyelesaikan tuning-final.txt 284 byte" width="100%">
+  <img src="assets/pi-result.svg" alt="Pi local agent completing tuning-final.txt with 284 byte evidence" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/tuning-chart.svg" alt="Grafik hasil tuning decode Qwen" width="100%">
+  <img src="assets/tuning-chart.svg" alt="Qwen tuning decode chart" width="100%">
 </p>
 
 <details>
-<summary><strong>🧪 Apa yang sudah terbukti, apa yang belum</strong></summary>
+<summary><strong>🧪 Proven and unproven</strong></summary>
 
-- ✅ Gemma 4 E4B konteks 8192 menjalankan task `halo.txt` dengan tool `write` lalu `read`.
-- ✅ Qwen menjalankan task `qwen.txt` dengan `write`, `read`, dan `ls -la`, laporan berisi bukti 10 byte.
-- ✅ Tuning Qwen mencapai **9,45 tok/s** pada pool 60, konteks 32768, threads 4, bias 0,02.
-- ✅ Kualitas jawaban pada bias 0,02 lulus task Pi `tuning-final.txt`, file terkonfirmasi 284 byte.
-- ⏳ Perilaku layar mati dan daemon Telegram end-to-end belum diklaim terbukti.
+- ✅ Gemma 4 E4B at context 8192 completed `halo.txt` with `write`, then `read`.
+- ✅ Qwen completed `qwen.txt` with `write`, `read`, and `ls -la`, reporting 10 byte evidence.
+- ✅ Qwen reached **9.45 tok/s** at pool 60, context 32768, threads 4, bias 0.02.
+- ✅ At bias 0.02, Qwen completed `tuning-final.txt` and confirmed **284 bytes**.
+- ⏳ Screen-off behavior and the Telegram daemon end-to-end flow are not claimed as proven.
 
 </details>
 
 <details>
-<summary><strong>🧭 Alur kerjanya</strong></summary>
+<summary><strong>🧭 How it works</strong></summary>
 
 ```mermaid
 flowchart LR
-    A[👤 Perintah Bimo] --> B[🥧 Pi di Termux]
-    B --> C[🧠 Qwen lokal :8090]
-    B --> D[👁️ Gemma lokal :8081]
-    B --> E[🛠️ Tools file dan bash]
-    E --> F[✅ Bukti hasil tes]
+    A[👤 Your task] --> B[🥧 Pi in Termux]
+    B --> C[🧠 Local Qwen :8090]
+    B --> D[👁️ Local Gemma :8081]
+    B --> E[🛠️ File and shell tools]
+    E --> F[✅ Tested evidence]
     F --> A
 ```
 
 </details>
 
-## ✨ Ringkasan
+## ✨ Summary
 
-| Bagian | Isi |
+| Part | What it does |
 | --- | --- |
-| Agent | Pi di Termux, memakai tools baca, tulis, edit, bash, grep, find, dan ls |
-| Otak utama | Qwen3.6-35B-A3B phone GGUF, llama-server patch smolmaxxing, port `8090` |
-| Model kedua | Gemma 4 E4B plus mmproj untuk teks, gambar, dan audio, port `8081` |
-| Remote opsional | Daemon Telegram tanpa dependency, hanya menerima perintah dari `OWNER_ID` |
-| Kontrak kerja | `config/AGENTS.md`, anti template, wajib bukti hasil tes |
-| Storage nyata | Sekitar 26 GB total, termasuk model sekitar 18 GB dan cache repack 7,8 GB |
+| Agent | Pi in Termux with read, write, edit, bash, grep, find, and ls tools |
+| Main brain | Qwen3.6-35B-A3B phone GGUF through a patched smolmaxxing llama-server on port `8090` |
+| Second model | Gemma 4 E4B plus mmproj for text, image, and audio on port `8081` |
+| Optional remote control | Dependency-free Telegram daemon that only accepts commands from `OWNER_ID` |
+| Work contract | `config/AGENTS.md`, anti-template rules, evidence required |
+| Real storage use | About 26 GB total, including about 18 GB of models and a 7.8 GB repack cache |
 
-## 🧰 Isi paket
+## 🧰 What is inside
 
-- `install.sh`, installer satu perintah untuk Termux.
-- `bin/start-qwen.sh`, menyalakan Qwen dengan default hasil tuning.
-- `bin/start-gemma.sh`, menyalakan Gemma dengan konteks 8192.
-- `bin/status.sh` dan `bin/stop-model.sh`, cek dan matikan model.
-- `bin/tuning-qwen.sh`, menjalankan ronde tuning satu variabel dan mencatat hasil.
-- Binary static aarch64: `llama-server-smol`, `llama-server`, dan `llama-bench-smol`.
-- `config/merge-models.py`, menambah provider lokal ke Pi tanpa menghapus provider lain.
-- `config/models.json`, provider `lokal-qwen` dan `lokal-gemma`.
-- `daemon/telegram-agent.js`, daemon Telegram opsional.
-- `TUNING-LOG.md`, ringkasan angka tuning.
-- `assets/banner.svg` dan `assets/banner.svg`, banner README.
+- `install.sh`, one-command Termux installer.
+- `bin/start-qwen.sh`, starts Qwen with the tuned defaults.
+- `bin/start-gemma.sh`, starts Gemma with context 8192.
+- `bin/status.sh` and `bin/stop-model.sh`, check and stop models.
+- `bin/tuning-qwen.sh`, runs one-variable tuning rounds and records results.
+- `config/merge-models.py`, adds local providers to Pi without deleting existing providers.
+- `config/models.json`, `lokal-qwen` and `lokal-gemma` providers.
+- `daemon/telegram-agent.js`, optional Telegram daemon.
+- `TUNING-LOG.md`, tuning notes and measured numbers.
+- `assets/*.svg`, README banner, terminal result, Pi result, and tuning chart.
+
+Static aarch64 binaries are not stored in Git. They belong in the release zip so the repository stays light.
 
 <details>
-<summary><strong>Instalasi</strong></summary>
+<summary><strong>📥 Installation</strong></summary>
 
-<a id="instalasi"></a>
+<a id="installation"></a>
 
-Siapkan storage kosong minimal 30 GB supaya aman. Total pemakaian nyata sekitar 26 GB sesudah cache repack terbentuk. Unduh model memakai WiFi.
+Keep at least 30 GB free. Real use is about 26 GB after the repack cache is created. Download models over WiFi.
 
-Di Termux, dari folder paket hasil ekstrak:
+From the extracted package folder in Termux:
 
 ```bash
 bash install.sh
 ```
 
-Installer akan:
+The installer:
 
-1. Memasang paket Termux yang dibutuhkan.
-2. Memakai Pi yang sudah ada, atau memasangnya bila belum ada.
-3. Menyalin paket ke `~/agent-lokal`.
-4. Menambah provider `lokal-qwen` dan `lokal-gemma` ke `~/.pi/agent/models.json` tanpa menghapus provider lain.
-5. Membuat folder kerja `~/agent-work`.
-6. Mengunduh Qwen dan Gemma dengan resume.
-7. Memverifikasi SHA-256 model Qwen.
+1. Installs required Termux packages.
+2. Reuses Pi if it already exists, otherwise installs it.
+3. Copies the package to `~/agent-lokal`.
+4. Adds `lokal-qwen` and `lokal-gemma` to `~/.pi/agent/models.json` without deleting other providers.
+5. Creates `~/agent-work`.
+6. Downloads Qwen and Gemma with resume support.
+7. Verifies the Qwen SHA-256.
 
-Sesudah installer selesai:
+After installation:
 
-1. Di pengaturan Android, set baterai Termux ke **Unrestricted**.
-2. Nyalakan Qwen:
+1. Set Termux battery usage to **Unrestricted** in Android settings.
+2. Start Qwen:
 
    ```bash
    ~/agent-lokal/bin/start-qwen.sh
    ```
 
-3. Tunggu sampai health siap, lalu cek:
+3. Wait for health to become ready:
 
    ```bash
    curl -s http://127.0.0.1:8090/health
    ~/agent-lokal/bin/status.sh
    ```
 
-4. Masuk Pi mode ramping seperti pada bagian cara pakai.
+4. Open Pi in slim mode as shown below.
 
-Daemon Telegram bersifat opsional. Bila dipakai, buat bot baru di @BotFather, salin `.env.example` menjadi `.env`, lalu isi token dan `OWNER_ID` sendiri. Jangan membagikan atau screenshot file `.env`.
+The Telegram daemon is optional. If you use it, create a new bot with @BotFather, copy `.env.example` to `.env`, and fill in the token and `OWNER_ID` yourself. Never share or screenshot `.env`.
 
 </details>
 
-## 🚀 Cara pakai
+## 🚀 How to use
 
-<a id="cara-pakai"></a>
+<a id="how-to-use"></a>
 
-### Qwen di Pi
+### Qwen in Pi
 
-Sesi lokal wajib ramping. Skill dan extension yang banyak bisa memenuhi konteks sebelum tugas dimulai.
+Local sessions must stay slim. Hundreds of skills and extensions can fill the context before the task even starts.
 
 ```bash
 cd ~/agent-work && pi --no-skills --no-extensions --no-prompt-templates \
   --provider lokal-qwen --model qwen3.6-35b-a3b
 ```
 
-Contoh perintah di dalam Pi:
+Example task inside Pi:
 
 ```text
-Buat file halo.txt berisi kata halo, baca ulang file itu, lalu laporkan isi dan ukuran byte-nya sebagai bukti.
+Create halo.txt containing the word halo, read it back, then report its contents and byte size as evidence.
 ```
 
-### Gemma di Pi
-
-Matikan atau ganti model dengan:
+### Gemma in Pi
 
 ```bash
 ~/agent-lokal/bin/start-gemma.sh
@@ -200,9 +204,9 @@ cd ~/agent-work && pi --no-skills --no-extensions --no-prompt-templates \
   --provider lokal-gemma --model gemma-4-e4b
 ```
 
-Hanya satu model yang hidup dalam satu waktu. Script Qwen dan Gemma saling mematikan model lain supaya RAM tidak rebutan.
+Only one model runs at a time. The Qwen and Gemma start scripts stop the other model so RAM is not contested.
 
-### Status dan stop
+### Status and stop
 
 ```bash
 ~/agent-lokal/bin/status.sh
@@ -210,96 +214,96 @@ Hanya satu model yang hidup dalam satu waktu. Script Qwen dan Gemma saling memat
 ```
 
 <details>
-<summary><strong>Daemon Telegram opsional</strong></summary>
+<summary><strong>✈️ Optional Telegram daemon</strong></summary>
 
-Sesudah `.env` terisi dan model hidup:
+After `.env` is filled and a model is running:
 
 ```bash
 tmux new -s agent-lokal 'cd ~/agent-lokal && node daemon/telegram-agent.js'
 ```
 
-Contoh perintah:
+Examples:
 
-- `Buatkan script Python penghitung bunga majemuk, jalankan, kirim hasilnya.`
-- `Audit folder agent-work, laporkan file apa saja dan mana yang bisa dihapus.`
-- `/gemma Jelaskan gambar ini.` sesudah Gemma dinyalakan.
-- `/status` untuk cek model yang hidup.
+- `Create a Python compound interest script, run it, and send the result.`
+- `Audit the agent-work folder and report which files can be removed.`
+- `/gemma Explain this image.` after starting Gemma.
+- `/status` to check which model is alive.
 
-Daemon hanya menerima `OWNER_ID`, mengantrekan tugas satu per satu, dan membuat checkpoint git di folder kerja sebelum tugas bila ada perubahan.
+The daemon only accepts `OWNER_ID`, queues one task at a time, and creates a git checkpoint in the work folder before a task when files have changed.
 
 </details>
 
-## 🏆 Setting final
+## 🏆 Final settings
 
-<a id="setting-final"></a>
+<a id="final-settings"></a>
 
-Default Qwen sekarang:
+Qwen defaults:
 
 ```bash
 POOL=60 CTX=32768 THREADS=4 BIAS=0.02 ~/agent-lokal/bin/start-qwen.sh
 ```
 
-Perintah di atas sama dengan menjalankan script tanpa override:
+That is the same as running the script with no overrides:
 
 ```bash
 ~/agent-lokal/bin/start-qwen.sh
 ```
 
-| Variabel | Default | Alasan terukur |
+| Variable | Default | Measured reason |
 | --- | ---: | --- |
-| `POOL` | 60 | Pool 40 dan 80 sama-sama sekitar 4,4 tok/s, pool 100 dibunuh Android saat load |
-| `CTX` | 32768 | Sama cepat dengan 16384 pada tes pendek, ruang kerja dua kali lipat |
-| `THREADS` | 4 | Threads 5 runtuh ke 0,33 sampai 0,50 tok/s |
-| `BIAS` | 0.02 | Decode 9,45 tok/s, kualitas task Pi lulus, file 284 byte |
+| `POOL` | 60 | Pool 40 and 80 were both about 4.4 tok/s. Pool 100 was killed by Android during load |
+| `CTX` | 32768 | Same short-test speed as 16384, with twice the working space |
+| `THREADS` | 4 | Threads 5 collapsed to 0.33 to 0.50 tok/s |
+| `BIAS` | 0.02 | 9.45 tok/s decode and the Pi task passed with 284 byte evidence |
 
-Default Gemma:
+Gemma defaults:
 
 ```bash
 CTX=8192 THREADS=4 ~/agent-lokal/bin/start-gemma.sh
 ```
 
-Config Pi diselaraskan: `contextWindow` Qwen 32768, Gemma 8192.
+Pi config is aligned with the servers: Qwen `contextWindow` 32768, Gemma 8192.
 
 > [!WARNING]
-> `BIAS` yang lebih besar memaksa routing expert ke yang sudah tinggal di RAM. Kecepatan naik, tetapi kualitas bisa berubah. Bila jawaban terasa turun, turunkan ke `BIAS=0.01` dengan decode terukur 8,51 tok/s, atau `BIAS=0.005` dengan decode 7,57 tok/s pada konteks 32768.
+> A larger `BIAS` pushes expert routing toward experts already resident in RAM. Speed rises, but answer quality can change. If quality feels worse on your task, lower it to `BIAS=0.01` at a measured 8.51 tok/s, or `BIAS=0.005` at 7.57 tok/s with context 32768.
 
-## 📊 Hasil tuning
+## 📊 Tuning results
 
-<a id="hasil-tuning"></a>
+<a id="tuning-results"></a>
 
-Semua angka Qwen memakai tes yang sama: prompt hitung 1 sampai 100, `max_tokens=100`, `temperature=0`, di iQOO 11 yang sama.
+Every Qwen number uses the same test on the same iQOO 11: count from 1 to 100, `max_tokens=100`, `temperature=0`.
 
-| Setting | Tes 100 token | Decode | Hasil |
+| Setting | 100 token test | Decode | Result |
 | --- | ---: | ---: | --- |
-| `POOL=100 CTX=16384 THREADS=4` | mati saat load | - | Dibunuh Android |
-| `POOL=60 CTX=4096 THREADS=4 BIAS=0.005` | 24,7 detik | 6,05 tok/s | Baseline resmi, load 2 menit 42 detik |
-| `POOL=40 CTX=4096 THREADS=4` | 28,5 detik | 4,48 tok/s | Kalah dari pool 60 |
-| `POOL=80 CTX=4096 THREADS=4` | 32,5 detik | 4,43 tok/s | Kalah dari pool 60 |
-| `POOL=60 CTX=4096 THREADS=5` | 6 menit 28 detik | 0,33 tok/s | Gugur, thread kelima biangnya |
-| `POOL=80 CTX=4096 THREADS=5` | 4 menit 57 detik | 0,50 tok/s | Gugur |
-| `POOL=60 CTX=8192 THREADS=4 BIAS=0.005` | 20,2 detik | 6,67 tok/s | RAM tersedia sekitar 7,3 GB |
-| `POOL=60 CTX=16384 THREADS=4 BIAS=0.005` | 17,6 detik | 7,60 tok/s | RAM tersedia sekitar 7,1 GB |
-| `POOL=60 CTX=32768 THREADS=4 BIAS=0.005` | 17,5 detik | 7,57 tok/s | RAM tersedia sekitar 7,3 GB |
-| `POOL=60 CTX=32768 THREADS=4 BIAS=0.01` | 16,0 detik | 8,51 tok/s | Naik sekitar 41 persen dari baseline |
-| `POOL=60 CTX=32768 THREADS=4 BIAS=0.02` | 13,8 detik | 9,45 tok/s | Naik sekitar 56 persen, task Pi lulus |
+| `POOL=100 CTX=16384 THREADS=4` | died during load | - | Killed by Android |
+| `POOL=60 CTX=4096 THREADS=4 BIAS=0.005` | 24.7 s | 6.05 tok/s | Official baseline, load 2 min 42 s |
+| `POOL=40 CTX=4096 THREADS=4` | 28.5 s | 4.48 tok/s | Slower than pool 60 |
+| `POOL=80 CTX=4096 THREADS=4` | 32.5 s | 4.43 tok/s | Slower than pool 60 |
+| `POOL=60 CTX=4096 THREADS=5` | 6 min 28 s | 0.33 tok/s | Failed, fifth thread was the problem |
+| `POOL=80 CTX=4096 THREADS=5` | 4 min 57 s | 0.50 tok/s | Failed |
+| `POOL=60 CTX=8192 THREADS=4 BIAS=0.005` | 20.2 s | 6.67 tok/s | About 7.3 GB RAM available |
+| `POOL=60 CTX=16384 THREADS=4 BIAS=0.005` | 17.6 s | 7.60 tok/s | About 7.1 GB RAM available |
+| `POOL=60 CTX=32768 THREADS=4 BIAS=0.005` | 17.5 s | 7.57 tok/s | About 7.3 GB RAM available |
+| `POOL=60 CTX=32768 THREADS=4 BIAS=0.01` | 16.0 s | 8.51 tok/s | About 41 percent above baseline |
+| `POOL=60 CTX=32768 THREADS=4 BIAS=0.02` | 13.8 s | 9.45 tok/s | About 56 percent above baseline, Pi task passed |
 
-Kesimpulan yang didukung data:
+What the data supports:
 
-- Threads 4 adalah pemenang. Threads 5 bukan sedikit lebih lambat, tetapi runtuh.
-- Pool 60 adalah titik manis di HP ini. Pool 40 dan 80 sama-sama sekitar 4,4 tok/s.
-- Konteks besar tidak memperlambat tes pendek selama pool 60 dan threads 4.
-- Bias memberi kenaikan kecepatan terbesar, dan task Pi pada bias 0,02 lulus dengan bukti file 284 byte.
+- Threads 4 wins. Threads 5 is not slightly slower, it collapses.
+- Pool 60 is the sweet spot on this phone. Pool 40 and 80 are both about 4.4 tok/s.
+- A larger context did not slow the short test while pool stayed at 60 and threads stayed at 4.
+- Bias gave the largest speed gain, and the Pi task at bias 0.02 passed with 284 byte evidence.
 
 <details>
-<summary><strong>Menjalankan tuning sendiri</strong></summary>
+<summary><strong>🔧 Run your own tuning</strong></summary>
 
-Format ronde adalah `POOL,CTX,THREADS,BIAS`. Ubah satu variabel per ronde supaya sebabnya jelas.
+Each round uses `POOL,CTX,THREADS,BIAS`. Change one variable per round so the cause stays clear.
 
 ```bash
 ~/agent-lokal/bin/tuning-qwen.sh 60,32768,4,0.01
 ```
 
-Beberapa ronde berurutan:
+Several rounds in sequence:
 
 ```bash
 ~/agent-lokal/bin/tuning-qwen.sh \
@@ -308,111 +312,66 @@ Beberapa ronde berurutan:
   60,32768,4,0.02
 ```
 
-Hasil dicatat ke `~/agent-lokal/tuning.log`. Script menunggu health benar-benar `ok`, bukan sekadar curl berhasil, karena server yang masih loading membalas 503.
+Results are recorded in `~/agent-lokal/tuning.log`. The script waits for health to truly return `ok`, because a loading server can still answer curl with HTTP 503.
 
 </details>
 
 <details>
-<summary><strong>Troubleshooting</strong></summary>
+<summary><strong>🛠️ Troubleshooting</strong></summary>
 
 <a id="troubleshooting"></a>
 
-### Server lama loading
+### Server loads for a long time
 
-Load model bisa makan sekitar 2 sampai 3 menit. Cek health dan log:
+Model loading can take about 2 to 3 minutes. Check health and logs:
 
 ```bash
 curl -s http://127.0.0.1:8090/health
 tail -20 ~/agent-lokal/logs/qwen.log
 ```
 
-Balasan `503` dengan status loading berarti server hidup tetapi model belum siap.
+An HTTP `503` loading response means the server is alive but the model is not ready.
 
-### Qwen mati atau Termux restart
+### Qwen dies or Termux restarts
 
-Jangan kembali ke pool 100. Mulai dari default final. Bila masih mati, turunkan satu variabel:
-
-```bash
-CTX=16384 ~/agent-lokal/bin/start-qwen.sh
-```
-
-Bila masih bermasalah:
+Do not return to pool 100. Start from the tuned defaults. If it still dies, lower one variable at a time:
 
 ```bash
+POOL=60 CTX=16384 THREADS=4 BIAS=0.01 ~/agent-lokal/bin/start-qwen.sh
 POOL=60 CTX=8192 THREADS=4 BIAS=0.005 ~/agent-lokal/bin/start-qwen.sh
 ```
 
-### Pi konteks langsung penuh
+### Pi context is already full
 
-Jangan membuka sesi lokal dengan semua skill dan extension. Pakai flag ramping:
+Use slim mode:
 
 ```bash
-cd ~/agent-work && pi --no-skills --no-extensions --no-prompt-templates \
+pi --no-skills --no-extensions --no-prompt-templates \
   --provider lokal-qwen --model qwen3.6-35b-a3b
 ```
 
-Flag ini tidak menghapus skill atau provider lain. Flag hanya mencegahnya dimuat pada sesi lokal tersebut.
+This does not delete skills or extensions. It only avoids loading them in that session.
 
-### Jawaban bias 0.02 terasa aneh
+### Speed collapses with the screen off
 
-Turunkan bias dan bandingkan task yang sama:
-
-```bash
-BIAS=0.01 ~/agent-lokal/bin/start-qwen.sh
-```
-
-atau:
-
-```bash
-BIAS=0.005 ~/agent-lokal/bin/start-qwen.sh
-```
-
-### Storage penuh
-
-Pemakaian nyata sekitar 26 GB. Cache repack sekitar 7,8 GB disimpan karena menghapusnya membuat load berikutnya menulis ulang cache dan lebih lambat. Hapus cache hanya bila storage benar-benar sempit dan siap membayar biaya load ulang.
-
-### Kecepatan anjlok saat layar mati
-
-Perilaku screen-off belum terbukti. Jaga Termux di foreground untuk tugas penting, baterai Unrestricted, dan wake lock aktif. Bila tetap anjlok, tersangka berikutnya adalah pembatasan background Android, bukan langsung mengganti model.
+Keep Termux in the foreground, set battery to Unrestricted, and keep the wake lock active. Screen-off behavior on this setup is still unproven.
 
 </details>
 
-## ⚠️ Batas jujur
+## ⚠️ Honest limits
 
-<a id="batas-jujur"></a>
+<a id="honest-limits"></a>
 
-- **Kualitas `BIAS=0.02` belum final.** Kecepatan 9,45 tok/s terukur, tetapi tes task Pi `tuning-final.txt` masih berjalan atau belum dilaporkan saat paket ini disiapkan. Jangan mengklaim lulus sebelum file, isi, dan ukuran byte terbukti.
-- **Screen-off belum terbukti.** Belum ada bukti kecepatan dan ketahanan proses saat layar mati lama.
-- **Storage besar.** Total sekitar 26 GB termasuk cache repack 7,8 GB. Angka lama 20 sampai 22 GB tidak lagi dipakai.
-- **Prefill tetap bottleneck.** Decode 9,45 tok/s adalah hasil tes 100 token. Prompt agent yang panjang tetap butuh waktu baca di awal, walau cache prompt membantu giliran berikutnya.
-- **Konteks 32768 belum diuji penuh.** Tes pendek pada konteks 32768 lolos dan cepat. Prompt yang benar-benar mengisi puluhan ribu token belum diukur.
-- **Penglihatan Qwen belum terbukti.** Paket ini tidak memasang mmproj Qwen. Gambar dan audio diarahkan ke Gemma, dan input gambar atau audio Gemma juga masih perlu tes penerimaan tersendiri.
-- **Pi tidak punya approval per tool call.** Pagarnya adalah folder kerja khusus, kontrak `AGENTS.md`, allowlist tools pada daemon, checkpoint git, dan hanya pemilik yang bisa memerintah lewat Telegram. Jangan taruh private key, wallet, token lain, atau password di lingkungan agent.
-- **Panas dan baterai.** Loop agent lama bisa membuat HP panas dan throttling. Colok charger untuk tugas panjang.
-- **Satu model dalam satu waktu.** Qwen dan Gemma tidak dijalankan bersamaan dalam paket ini.
+- This is not a cloud model replacement for every task. Prompt processing and long agent loops are still slow compared with hosted APIs.
+- Qwen vision through an external mmproj with the patched expert pager is unproven here. Image and audio are assigned to Gemma.
+- Pi has no per-tool-call approval system. Safety comes from a dedicated work folder, tool limits, git checkpoints, the work contract, and your own discipline about secrets.
+- Heat and throttling are real. Long tasks belong on a charger.
+- The Telegram daemon is optional and its end-to-end flow is not claimed as proven in this report.
 
-## Tes penerimaan
+## 📦 Repository and zip note
 
-Agent dianggap bekerja bila perintah menghasilkan aksi dan bukti, bukan tutorial.
+This repository contains source, scripts, config, README files, and SVG assets. Static aarch64 binaries are not stored in Git, they belong in the release zip so the repository stays light. Never commit `.env`, bot tokens, passwords, or private keys.
 
-```bash
-cd ~/agent-work && pi --no-skills --no-extensions --no-prompt-templates \
-  --provider lokal-qwen --model qwen3.6-35b-a3b
-```
+## 🙏 Credits
 
-Lalu beri tugas:
-
-```text
-Buat file tuning-final.txt berisi ringkasan setting Qwen lokal: pool 60, konteks 32768, threads 4, bias 0,02, kecepatan 9,45 token per detik. Sesudah menulis, baca ulang file itu dan laporkan isi serta ukuran byte-nya sebagai bukti.
-```
-
-Lulus berarti file benar-benar ada, isi cocok, ukuran byte dilaporkan dari bukti, dan tidak ada langkah tutorial yang menggantikan pekerjaan.
-
-## Kredit dan lisensi model
-
-Paket ini memakai Pi, llama.cpp, patch smolmaxxing, model Qwen3.6-35B-A3B phone GGUF, dan Gemma 4 E4B GGUF dari sumber masing-masing. Ikuti lisensi dan ketentuan tiap proyek serta model sebelum menyebarkan ulang binary atau model.
-
-
-## 📦 Catatan repo dan zip
-
-Repo ini berisi source, script, config, README, dan aset SVG. Binary static aarch64 tidak disimpan di Git, binary masuk paket zip rilis supaya repo tetap ringan. Jangan pernah commit `.env`, token bot, password, atau private key.
+Built around Pi, llama.cpp, the smolmaxxing expert-pager work, Qwen3.6-35B-A3B phone GGUF, and Gemma 4 E4B GGUF. Measured and tuned on an iQOO 11 in Lumajang, Indonesia.
