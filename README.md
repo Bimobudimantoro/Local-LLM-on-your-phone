@@ -206,6 +206,29 @@ cd ~/agent-work && pi --no-skills --no-extensions --no-prompt-templates \
 
 Only one model runs at a time. The Qwen and Gemma start scripts stop the other model so RAM is not contested.
 
+
+### ▶️ Start, stop, and restart
+
+One command starts Qwen if needed, waits until health is ready, then opens Pi in slim mode:
+
+```bash
+~/agent-lokal/bin/mulai-agent.sh
+```
+
+Stop the local model and release the wake lock:
+
+```bash
+~/agent-lokal/bin/berhenti-agent.sh
+```
+
+Restart cleanly, then enter Pi:
+
+```bash
+~/agent-lokal/bin/restart-agent.sh
+```
+
+If Termux was closed, open Termux again and run `mulai-agent.sh`. The model loads again, usually about 2 to 3 minutes on the test iQOO 11.
+
 ### Status and stop
 
 ```bash

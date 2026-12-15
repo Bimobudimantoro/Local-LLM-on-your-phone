@@ -202,6 +202,29 @@ cd ~/agent-work && pi --no-skills --no-extensions --no-prompt-templates \
 
 Hanya satu model yang hidup dalam satu waktu. Script Qwen dan Gemma saling mematikan model lain supaya RAM tidak rebutan.
 
+
+### ▶️ Mulai, berhenti, dan restart
+
+Satu perintah menyalakan Qwen bila belum hidup, menunggu health siap, lalu masuk Pi mode ramping:
+
+```bash
+~/agent-lokal/bin/mulai-agent.sh
+```
+
+Berhenti total dan lepas wake lock:
+
+```bash
+~/agent-lokal/bin/berhenti-agent.sh
+```
+
+Restart bersih lalu masuk Pi:
+
+```bash
+~/agent-lokal/bin/restart-agent.sh
+```
+
+Kalau Termux sempat ditutup, buka Termux lagi lalu jalankan `mulai-agent.sh`. Model akan load ulang, biasanya sekitar 2 sampai 3 menit di iQOO 11 tes.
+
 ### Status dan stop
 
 ```bash
